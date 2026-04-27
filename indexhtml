@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Schwartz's | Publishing & Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Schwartz's is the parent for a small family of projects, currently focused on independent publishing."
+  />
+
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-alt: #020617;
+      --surface: #020617;
+      --surface-soft: rgba(15,23,42,0.9);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.12);
+      --accent-strong: #0ea5e9;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148,163,184,0.3);
+      --shadow-soft: 0 22px 60px rgba(15,23,42,0.95);
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0b1120 0, #020617 50%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 16px 40px;
+    }
+
+    .shell {
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.18), transparent 60%),
+                  radial-gradient(circle at top right, rgba(129,140,248,0.16), transparent 60%),
+                  linear-gradient(135deg, rgba(15,23,42,0.96), rgba(15,23,42,0.98));
+      border-radius: 32px;
+      border: 1px solid rgba(148,163,184,0.4);
+      box-shadow: var(--shadow-soft);
+      padding: 22px 22px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 800px) {
+      .shell {
+        padding: 18px;
+        border-radius: 24px;
+      }
+    }
+
+    .shell::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56,189,248,0.16), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(129,140,248,0.14), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(45,212,191,0.12), transparent 55%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 880px) {
+      .content {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    /* Header */
+
+    header {
+      margin-bottom: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #0f172a);
+      border: 1px solid rgba(148,163,184,0.6);
+      box-shadow: 0 10px 25px rgba(8,47,73,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(56,189,248,0.55);
+      color: var(--accent);
+      font-size: 11px;
+      backdrop-filter: blur(14px);
+    }
+
+    .badge-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 5px rgba(34,197,94,0.35);
+    }
+
+    h1 {
+      font-size: clamp(30px, 3.4vw, 38px);
+      letter-spacing: -0.04em;
+      margin-bottom: 6px;
+    }
+
+    h1 span.accent {
+      background: linear-gradient(120deg, #38bdf8, #a855f7, #22c55e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-tagline {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.94);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .chip span {
+      color: var(--accent);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-main,
+    .btn-ghost {
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn-main {
+      background: radial-gradient(circle at 0 0, #38bdf8, #0ea5e9);
+      border-color: rgba(8,47,73,0.8);
+      color: #0b1120;
+      box-shadow: 0 10px 25px rgba(8,47,73,0.7);
+      font-weight: 500;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 35px rgba(8,47,73,0.9);
+    }
+
+    .btn-ghost {
+      background: rgba(15,23,42,0.9);
+      border-color: rgba(148,163,184,0.6);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: rgba(15,23,42,1);
+    }
+
+    .btn-icon {
+      font-size: 14px;
+    }
+
+    .hero-footnote {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Left main sections */
+
+    .left-main {
+      padding-right: 4px;
+    }
+
+    .section-block {
+      margin-top: 20px;
+      background: rgba(15,23,42,0.9);
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      padding: 14px 13px 12px;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.9);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .section-tag {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(56,189,248,0.5);
+      background: rgba(15,23,42,0.9);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .section-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .grid-3 {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    .unit-card {
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: radial-gradient(circle at top, rgba(15,23,42,0.7), rgba(15,23,42,1));
+      padding: 10px 9px 9px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .unit-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .unit-name {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: #e5e7eb;
+    }
+
+    .unit-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .unit-tag {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(56,189,248,0.5);
+      color: var(--accent);
+    }
+
+    /* Right side: portfolio / contact */
+
+    .side {
+      background: rgba(15,23,42,0.96);
+      border-radius: 20px;
+      border: 1px solid rgba(148,163,184,0.5);
+      padding: 14px 12px 12px;
+      box-shadow: 0 16px 40px rgba(15,23,42,0.95);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .side::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(56,189,248,0.20), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(129,140,248,0.18), transparent 55%);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .side-inner {
+      position: relative;
+    }
+
+    .side-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .side-title {
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .side-badge {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(56,189,248,0.4);
+      background: rgba(15,23,42,0.96);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .side-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #facc15;
+      box-shadow: 0 0 0 4px rgba(250,204,21,0.28);
+    }
+
+    .brand-list {
+      margin-bottom: 10px;
+    }
+
+    .brand-entry {
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: rgba(15,23,42,0.96);
+      padding: 8px 9px 7px;
+      margin-bottom: 7px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .brand-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .brand-entry-name {
+      font-size: 13px;
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .brand-entry-tag {
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(56,189,248,0.5);
+      color: var(--accent);
+      background: rgba(15,23,42,0.95);
+      white-space: nowrap;
+    }
+
+    .brand-entry-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .brand-entry-note {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .side-divider {
+      height: 1px;
+      margin: 10px 0 8px;
+      background: linear-gradient(
+        to right,
+        rgba(148,163,184,0),
+        rgba(148,163,184,0.4),
+        rgba(148,163,184,0)
+      );
+    }
+
+    .side-contact-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .pill-link {
+      padding: 6px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.98);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.12s ease, background 0.12s ease, transform 0.12s ease;
+    }
+
+    .pill-link:hover {
+      border-color: var(--accent);
+      background: rgba(15,23,42,1);
+      transform: translateY(-1px);
+    }
+
+    .pill-icon {
+      font-size: 14px;
+    }
+
+    .side-footnote {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    footer.page-footer {
+      margin-top: 14px;
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+      <div class="content">
+        <!-- LEFT: overview + publishing -->
+        <section class="left-main">
+          <header>
+            <div class="brand-row">
+              <div class="brand-mark">
+                <div class="brand-logo">S</div>
+                <div class="brand-text">
+                  <div class="brand-name">Schwartz's</div>
+                  <div class="brand-sub">Independent publishing & projects</div>
+                </div>
+              </div>
+              <div class="badge-pill">
+                <span class="badge-pill-dot"></span>
+                <span>Actively publishing</span>
+              </div>
+            </div>
+
+            <h1>
+              <span class="accent">Schwartz's</span> is the imprint
+            </h1>
+            <p class="hero-tagline">
+              A small, owner‑operated umbrella focused on publishing niche,
+              technical, and experimental work — with room for future projects
+              when they are ready.
+            </p>
+
+            <div class="chips">
+              <div class="chip">Based in <span>Saint Paul, Minnesota</span></div>
+              <div class="chip">Independent <span>publishing</span></div>
+              <div class="chip">Print, digital, and hybrid releases</div>
+            </div>
+
+            <div class="cta-row">
+              <a class="btn-main" href="mailto:schwartzs.honey.farm@gmail.com">
+                <span class="btn-icon">✉️</span>
+                <span>Contact Schwartz's</span>
+              </a>
+              <a class="btn-ghost" href="#publishing">
+                <span class="btn-icon">📚</span>
+                <span>View publishing focus</span>
+              </a>
+            </div>
+
+            <div class="hero-footnote">
+              Not a giant media conglomerate — just a focused, flexible parent
+              for the projects that make sense to keep under one roof.
+            </div>
+          </header>
+
+          <!-- Section: What we do -->
+          <section class="section-block" aria-labelledby="what-we-do">
+            <div class="section-header">
+              <div id="what-we-do" class="section-title">What we do</div>
+              <div class="section-tag">Publishing first</div>
+            </div>
+            <p class="section-text">
+              Right now, Schwartz's is primarily a publishing imprint. That
+              means working on smaller runs, technical material, and projects
+              that don't quite fit inside traditional publishers’ boxes.
+            </p>
+            <p class="section-text">
+              The structure is built to grow into other lines of business when
+              the timing is right, but the current priority is getting good work
+              into the world in print and digital formats.
+            </p>
+          </section>
+
+          <!-- Section: publishing focus -->
+          <section class="section-block" aria-labelledby="publishing">
+            <div class="section-header">
+              <div id="publishing" class="section-title">Publishing focus</div>
+              <div class="section-tag">Imprint overview</div>
+            </div>
+            <p class="section-text">
+              Schwartz's handles the whole lifecycle: outlining, drafting,
+              layout, production, and the unglamorous logistics behind getting
+              books, manuals, and documents into people’s hands.
+            </p>
+
+            <div class="grid-3">
+              <article class="unit-card">
+                <div class="unit-tag">Print</div>
+                <div class="unit-label">Physical releases</div>
+                <div class="unit-name">Short-run books</div>
+                <p class="unit-note">
+                  Limited physical runs, workbench manuals, and reference
+                  material designed to survive toolboxes, shop benches, and
+                  repeated use.
+                </p>
+              </article>
+
+              <article class="unit-card">
+                <div class="unit-tag">Digital</div>
+                <div class="unit-label">Files & formats</div>
+                <div class="unit-name">Digital editions</div>
+                <p class="unit-note">
+                  PDFs, e‑books, and other digital formats tuned for actual
+                  reading and reference — not just “exported once and forgotten”
+                  files.
+                </p>
+              </article>
+
+              <article class="unit-card">
+                <div class="unit-tag">Internal</div>
+                <div class="unit-label">Systems & tools</div>
+                <div class="unit-name">Publishing pipeline</div>
+                <p class="unit-note">
+                  Tooling, automation, and templates to keep projects moving:
+                  versioning, layout flows, and repeatable processes that
+                  quietly handle the busywork.
+                </p>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <!-- RIGHT: current imprint + contact -->
+        <aside class="side" aria-label="Imprint & contact">
+          <div class="side-inner">
+            <div class="side-header">
+              <div class="side-title">Current imprint</div>
+              <div class="side-badge">
+                <span class="side-badge-dot"></span>
+                <span>Active</span>
+              </div>
+            </div>
+
+            <div class="brand-list">
+              <article class="brand-entry">
+                <div class="brand-entry-top">
+                  <div>
+                    <div class="brand-entry-name">Schwartz's</div>
+                  </div>
+                  <div class="brand-entry-tag">Publishing</div>
+                </div>
+                <div class="brand-entry-meta">Independent imprint & parent</div>
+                <div class="brand-entry-note">
+                  Operating as the main banner for current projects. Future
+                  lines of business — field services, beekeeping, or otherwise —
+                  may live here later, but are not live yet.
+                </div>
+              </article>
+            </div>
+
+            <div class="side-divider"></div>
+
+            <div class="side-contact-title">Contact & links</div>
+            <div class="contact-row">
+              <a class="pill-link" href="mailto:schwartzs.honey.farm@gmail.com">
+                <span class="pill-icon">✉️</span>
+                <span>Email Schwartz's</span>
+              </a>
+              <a class="pill-link" href="#">
+                <span class="pill-icon">📁</span>
+                <span>Project docs (coming soon)</span>
+              </a>
+            </div>
+            <div class="side-footnote">
+              For rights, collaboration, or project inquiries, use the email
+              link above and include a short note about what you’re working on.
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="page-footer">
+        © <span id="year"></span> Schwartz's. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Simple copyright year
+    const y = document.getElementById("year");
+    if (y) {
+      y.textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+</html>
